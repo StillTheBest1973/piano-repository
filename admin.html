@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administración · Piano Repository</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#162d2b;font:15px/1.5 system-ui,sans-serif}
+header,section{background:white;border-bottom:1px solid #dbe5df}main,nav{width:min(1120px,92%);margin:auto}
+nav,.row,.buttons,.track{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.row,.track{justify-content:space-between}nav{min-height:74px}
+a{color:#106959;text-decoration:none;font-weight:650}strong{font-size:19px;letter-spacing:-.5px}
+b.logo{background:#123932;color:#98f3d4;padding:7px 10px;border-radius:9px;margin-right:10px}
+.hero{background:linear-gradient(115deg,#103a34,#185f50);color:white;border-radius:22px;padding:30px 36px;margin:30px 0 22px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;right:-40px;bottom:-62px;width:32%;height:180px;transform:rotate(-16deg);background:repeating-linear-gradient(90deg,transparent 0 19px,#173833 19px 35px,transparent 35px 54px) top left/100% 54% no-repeat,repeating-linear-gradient(90deg,#c3f6db 0 25px,transparent 25px 27px);opacity:.75}
+.hero p{color:#d4e7df;max-width:63%}h1{font-size:clamp(28px,4vw,41px);letter-spacing:-1.5px;margin:5px 0}h2{margin:0;font-size:21px;letter-spacing:-.5px}
+small{color:#88eac1;font-size:12px;letter-spacing:2px;font-weight:700}p{margin:6px 0;color:#536b65}section{padding:24px;border:1px solid #dce5e0;border-radius:17px;margin-bottom:18px}
+button,input,select{font:inherit;color:inherit;border-radius:9px;border:1px solid #cedbd6;padding:10px 14px;background:white;max-width:100%}
+button,select{cursor:pointer}button{font-weight:600}button:hover{background:#e9f8f1}button:disabled{opacity:.5;cursor:default}.primary{background:#116f5c;color:white;border-color:transparent}.primary:hover{background:#0e5044}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:17px 0}label{font-weight:600;font-size:14px}input{display:block;width:100%;margin-top:6px;font-weight:400}
+#drop{border:2px dashed #aacac0;background:#f5fcf8;border-radius:14px;padding:30px 18px;text-align:center;margin-top:18px}#drop.over{background:#d0f5e3}
+.track,article{padding:14px 0;border-bottom:1px solid #e4ebe8;overflow-wrap:anywhere}.track span,article div:first-child{flex:1;min-width:150px}
+#stats{font-weight:650;margin:14px 0}#strip{background:#102d31;border-radius:12px;padding:12px 18px;color:white}canvas{display:block;width:100%;height:142px}
+#strip span{margin-right:15px;font-size:13px}.danger{color:#9b3024}#notice:not(:empty){padding:14px;background:#fff2cf;border-radius:10px;margin-bottom:15px}
+footer{margin:24px auto 42px;color:#536b65}#review{margin:18px 0}#library{overflow-wrap:anywhere}#warning{color:#945710}
+@media(max-width:730px){.grid{grid-template-columns:1fr}.hero:after{display:none}.hero p{max-width:100%}.hero,section{padding:18px}nav{padding:15px 0}button{font-size:14px}.track select{width:100%}}
+</style>
+<header><nav><strong><b class="logo">▮▥</b>Piano Repository</strong><a href="index.html">← Volver al catálogo</a></nav></header>
+<main>
+<div class="hero"><small>ADMINISTRACIÓN &nbsp; / &nbsp; PIANO TV</small><h1>Preparar un ejercicio</h1><p>Convierte un MIDI en un archivo PTC y revisa qué toca cada mano.</p></div>
+<div id="notice" role="status"></div>
+<section><div class="row"><h2>Archivo MIDI</h2><span>Formato 0 o 1 · Hasta 8 MB</span></div>
+<div id="drop"><button class="primary" id="choose">Seleccionar MIDI</button><input type="file" id="file" accept=".mid,.midi,audio/midi" hidden style="display:none"><p id="filename">También puedes arrastrar un archivo aquí.</p></div>
+<p>El archivo se procesa en este navegador. Solo se guarda si eliges guardar el borrador.</p></section>
+<section id="editor" hidden>
+<div class="row"><h2>Datos y manos</h2><button id="reset">Cerrar editor</button></div>
+<div class="grid"><label>Título<input id="title" maxlength="150"></label><label>Autor<input id="author" maxlength="100" placeholder="Opcional"></label></div>
+<div class="row"><p>Asigna cada pista y canal. En división por nota, la derecha empieza en la nota elegida.</p><label>División <select id="split"></select></label></div>
+<div id="tracks"></div>
+<div id="review"><h2>Vista previa</h2><div id="stats"></div>
+<div id="strip"><span style="color:#72c6ff" id="left"></span><span style="color:#70efbb" id="right"></span><canvas width="1800" height="240" aria-label="Notas ordenadas por tiempo y altura"></canvas></div>
+<p id="warning"></p><p id="info"></p></div>
+<div class="buttons"><button class="primary" id="export">Descargar PTC</button><button id="save">Guardar borrador</button></div>
+</section>
+<section><div class="row"><h2>Biblioteca local</h2><span id="count"></span></div>
+<p>Los borradores incluyen el MIDI y tus ajustes. Solo están disponibles en este navegador.</p>
+<div id="library"></div></section>
+<footer>Exportar un PTC no lo publica ni lo envía al televisor. <a href="https://github.com/StillTheBest1973/piano-repository" target="_blank" rel="noopener">Abrir repositorio ↗</a></footer>
+</main><script src="midi.js"></script><script src="admin.js"></script></html>
