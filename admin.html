@@ -36,10 +36,18 @@ footer{margin:24px auto 42px;color:#536b65}#review{margin:18px 0}#library{overfl
 <div id="review"><h2>Vista previa</h2><div id="stats"></div>
 <div id="strip"><span style="color:#72c6ff" id="left"></span><span style="color:#70efbb" id="right"></span><canvas width="1800" height="240" aria-label="Notas ordenadas por tiempo y altura"></canvas></div>
 <p id="warning"></p><p id="info"></p></div>
-<div class="buttons"><button class="primary" id="export">Descargar PTC</button><button id="save">Guardar borrador</button></div>
+<div class="buttons"><button class="primary" id="export">Descargar PTC</button><button id="publish">Publicar en Piano TV</button><button id="save">Guardar borrador</button></div>
 </section>
 <section><div class="row"><h2>Biblioteca local</h2><span id="count"></span></div>
 <p>Los borradores incluyen el MIDI y tus ajustes. Solo están disponibles en este navegador.</p>
 <div id="library"></div></section>
 <footer>Exportar un PTC no lo publica ni lo envía al televisor. <a href="https://github.com/StillTheBest1973/piano-repository" target="_blank" rel="noopener">Abrir repositorio ↗</a></footer>
-</main><script src="midi.js"></script><script src="admin.js"></script></html>
+</main>
+<dialog id="github" style="width:min(520px,94%);border:none;border-radius:16px;color:#162d2b;padding:26px">
+<h2>Publicar en Piano TV</h2><p id="summary"></p>
+<p>El PTC, título y autor serán públicos en StillTheBest1973/piano-repository. El MIDI original queda en este navegador. Publica solo material que puedas compartir.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new">Crear token en GitHub ↗</a> · Selecciona únicamente piano-repository y Contents → Read and write. Elige una caducidad corta.</p>
+<label>Token de acceso detallado<input id="ghkey" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false"></label>
+<p>Se envía solo a la API de GitHub para esta publicación. El editor no lo guarda.</p>
+<p role="status" id="result" style="font-weight:600"></p>
+<div class="buttons"><button class="primary" id="send">Confirmar publicación</button><button id="cancel">Cerrar</button></div></dialog><script src="midi.js"></script><script src="admin.js"></script><script src="publish.js"></script></html>
