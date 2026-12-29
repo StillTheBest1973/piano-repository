@@ -2,6 +2,14 @@
   "version": 1,
   "items": [
     {
+      "id": "5c2732fe68af8fe829065c7c766255b4e566a1ad147fc33eae16ec31f19f0d1e",
+      "title": "Gaster Waltz",
+      "author": "ToriOkay",
+      "bpm": 120,
+      "duration": 130333,
+      "notes": 512
+    },
+    {
       "id": "f2a16018c342f339b81a6f20b112b86d353f8c0091fe7a7d138a9e8867d4f0bf",
       "title": "Synthesia FNaF 3",
       "author": "Synthesia",
